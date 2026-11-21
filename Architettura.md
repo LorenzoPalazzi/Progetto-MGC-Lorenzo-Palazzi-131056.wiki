@@ -31,9 +31,16 @@ Nel package **`view`** sono raccolte le classi responsabili della presentazione 
 
 ### Controller
 Nel package **`controller`** risiede la logica applicativa che funge da intermediario tra il `model` e la `view`, mantenendo i due strati disaccoppiati e privo di qualsiasi import di JavaFX. All'interno del package troviamo due classi:
-
 * **`GameState`** — incapsula l'intero stato corrente della partita (`Player`, `Inventory`, condizioni meteorologiche, giorno corrente e contatore delle azioni), occupandosi della sua inizializzazione ed esponendo i metodi di accesso e aggiornamento utilizzati sia dal controller sia dal sistema di salvataggio.
 * **`GameController` (Pattern Facade)** — funge da punto d'accesso unico e semplificato per la `View` (nascondendo la complessità del sottosistema di dominio), gestisce un'istanza di `GameState` e orchestra il flusso di gioco: coordina l'esecuzione delle azioni (`Action`), gestisce l'avanzamento dei turni e dei giorni, verifica le condizioni di vittoria o game over e delega la persistenza su disco al `SaveManager`.
+
+### Actions
+Nel package **`actions`** risiedono le classi che incapsulano le singole operazioni eseguibili dal giocatore secondo il pattern **Command** (`Action`, `Eat`, `Drink`, `Fish`, `BuildOars`, `CookingFish`, `CollectWater`, `FishingRod`, `Rest`, `Scavenge`). Logicamente appartiene allo strato di dominio (è anch'esso privo di import `javafx.*`) e agisce direttamente su `Player` e `Inventory`.
+
+### Persistence
+Nel package **`persistence`** è isolata la gestione del salvataggio su disco, articolata su due componenti per disaccoppiare il dominio dal formato dei dati: 
+* l'interfaccia **`SaveManager`**, che definisce il contratto astratto dichiarando le firme dei metodi per salvare, caricare ed eliminare una partita (`save`, `load`, `deleteSaveFile`)
+* la classe concreta **`JsonSaveManager`** che implementa l'interfaccia occupandosi delle operazioni di lettura/scrittura su file (`FileReader`, `FileWriter`, `File`) e configurando l'istanza `Gson` con `ItemAdapter` (approfondito in **[[Persistenza]]**).
 ***
 
 ## Il flusso delle azioni: come dialogano gli stati
