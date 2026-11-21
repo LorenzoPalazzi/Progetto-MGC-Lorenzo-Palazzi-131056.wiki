@@ -33,10 +33,6 @@ Il progetto è stato progettato ponendo al centro la pulizia del codice, la manu
 
 ### Prerequisiti
 
-* **Java Development Kit (JDK):** versione **25** (o superiore compatibile)
-* **Git:** per la clonazione del repository
-* **Gradle:** non è necessaria un'installazione globale, poiché il progetto include il **Gradle Wrapper (`9.1.0`)**
-
 ### Clonazione
 
 Clonare il repository locale e spostarsi nella directory del progetto Gradle:
@@ -44,3 +40,12 @@ Clonare il repository locale e spostarsi nella directory del progetto Gradle:
 ```bash
 git clone [https://github.com/LorenzoPalazzi/](https://github.com/LorenzoPalazzi/)<nome-repository>.git
 cd <nome-repository>/it.unicam.cs.mpgc.rpg131056
+```
+
+### ⚙️ Tecnologie Utilizzate
+
+Java 25 — linguaggio di programmazione principale
+JavaFX 25 — interfaccia grafica (javafx.controls)
+Gradle 9.1.0 — build automation e gestione delle dipendenze
+Gson 2.10.1 — serializzazione e deserializzazione JSON per la persistenza
+JUnit 5 — testing automatico della logica di gioco
