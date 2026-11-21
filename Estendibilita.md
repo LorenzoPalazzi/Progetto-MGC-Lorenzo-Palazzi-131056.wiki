@@ -46,5 +46,5 @@ Ad oggi non esiste ancora nessun metodo per ripristinare la salute, ma in una se
 Una volta presente nell'`Inventory`, creando l'azione `FishWithNet` può aumentare la quantità di pesce pescato a parità di energia spesa. L'estensione sfrutta interamente le astrazioni esistenti (`Action`, `Material`, `Inventory`), lasciando invariati `Player`, `GameController` e `JsonSaveManager`.
 ***
 
-## Conclusione
+## Conclusione sull'Estendibilità
 Grazie alla struttura del codice, riesco ad aggiungere una classe, come un'azione o un nuovo oggetto, senza la necessità di modificare una classe già esistente, riducendo la possibilità di avere nuovi errori, facilitando l'estensione. In questo modo il codice è chiuso alle modifiche ma aperto all'estensione.
