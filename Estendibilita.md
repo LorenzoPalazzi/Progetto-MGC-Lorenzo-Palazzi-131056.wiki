@@ -21,9 +21,9 @@ L'architettura di **Survival RPG** è progettata attorno all'**Open/Closed Princ
 Grazie al **Pattern Command**, ogni operazione eseguibile dal giocatore è incapsulata in una classe autonoma che implementa l'interfaccia `Action` nel package `actions`. Per introdurre una nuova meccanica di gioco — ad esempio la costruzione di un riparo **Costruisci Riparo** — è sufficiente creare una nuova classe concreta (**`BuildShelter`**) senza modificare in alcun modo `GameController`, `Player` o `Inventory`.
 
 All'interno del metodo `execute(Player, Inventory)` della nuova classe vengono definite le regole specifiche dell'azione: 
-* la verifica delle precondizioni (ad esempio la presenza di 3 unità di `Legna` nell'inventario e di energia sufficiente)
+* la verifica delle precondizioni (ad esempio la presenza di 3 unità di `Legna` e 2 `Reti` nell'inventario e di energia sufficiente)
 * la rimozione delle risorse consumate
-* l'applicazione dell'effetto sul giocatore o l'aggiunta del nuovo elemento (come un oggetto `Material` denominato `"Rifugio"`), con possibilità di perdere meno salute durante i temporali (`RAINY`) o le tempeste (`STORMY`)
+* * l'aggiunta del nuovo elemento (un oggetto `Material` denominato `"Rifugio"`), che permette al giocatore di perdere meno salute (`health`) durante i temporali (`Weather.STORMY`), mitigando i danni da intemperie;
 * il metodo `getName()` restituisce l'etichetta testuale dell'operazione. 
 
 Una volta creata la classe, basta collegarla a un nuovo pulsante nella `GameView` affinché invochi `gameController.performAction(...)` passando un'istanza della nuova azione: il controller la eseguirà in modo completamente polimorfico, rispettando l'**Open/Closed Principle** senza richiedere nuovi costrutti condizionali.
@@ -34,12 +34,12 @@ gameController.performAction(new BuildShelter());
 ```
 ***
 
-## Estensione 2 - **Sistema di Medicazione**
+## Estensione 2 - Sistema di Medicazione**
 Ad oggi non esiste ancora nessun metodo per ripristinare la salute, ma in una seconda versione del gioco potrei inserire un **Sistema medico (`Medicine` e `Heal`)** che permetterebbe di curarsi introducendo una nuova sottoclasse di `AbstractItem` (registrata in `ItemType` e `ItemAdapter`) e di una relativa `Action` per ripristinare i punti salute (`health`) persi a causa di fame o sete elevate.
 
 ***
 
-## Estensione 3 - Creazione **Rete da pesce**
+## Estensione 3 - Creazione Rete da pesca
 **Costruzione di una rete da pesca (`BuildFishingNet`):** attualmente la `"Rete"` può essere ottenuta esclusivamente in modo casuale tramite il bottone `Scavenge` ed è impiegata solo come componente per la `Canna da Pesca`. 
 * Il gioco può essere esteso introducendo una nuova azione `BuildFishingNet implements Action` nel package **`actions`** che permette di realizzare una `"Rete da pesca"` unendo 3 reti da pesca. 
 
