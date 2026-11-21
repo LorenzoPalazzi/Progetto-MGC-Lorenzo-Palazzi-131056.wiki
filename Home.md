@@ -29,23 +29,38 @@ Il progetto è stato progettato ponendo al centro la pulizia del codice, la manu
 
 ---
 
-## Istruzioni di avvio
-
 ### Prerequisiti
+* **Java 25** (LTS) o superiore
+* **Gradle** (nel progetto è incluso il wrapper `./gradlew`, quindi non necessita di un'installazione separata)
 
-### Clonazione
-
-Clonare il repository locale e spostarsi nella directory del progetto Gradle:
+### Istruzioni
+```bash
+git clone https://github.com/LorenzoPalazzi/Progetto-MGC-Lorenzo-Palazzi-131056.git
+cd Progetto-MGC-Lorenzo-Palazzi-131056/it.unicam.cs.mpgc.rpg131056
+```
+### Build del progetto
 
 ```bash
-git clone [https://github.com/LorenzoPalazzi/](https://github.com/LorenzoPalazzi/)<nome-repository>.git
-cd <nome-repository>/it.unicam.cs.mpgc.rpg131056
+./gradlew build
 ```
 
-### ⚙️ Tecnologie Utilizzate
+### Esecuzione
 
-Java 25 — linguaggio di programmazione principale
-JavaFX 25 — interfaccia grafica (javafx.controls)
-Gradle 9.1.0 — build automation e gestione delle dipendenze
-Gson 2.10.1 — serializzazione e deserializzazione JSON per la persistenza
-JUnit 5 — testing automatico della logica di gioco
+```bash
+./gradlew run
+```
+### Verifica dei test
+Esegue esclusivamente i 8 unit test JUnit 5 senza avviare l'interfaccia grafica
+
+```bash 
+./gradlew test
+```
+> Il punto di ingresso dell'applicazione grafica è la classe `AppLauncher` (package `it.unicam.cs.mpgc.rpg131056.view`), configurata come `mainClass` in `build.gradle.kts`. Delegare l'avvio a una classe esterna rispetto a `GameApp` (sottoclasse di `javafx.application.Application`) è un pattern standard adottato per evitare i problemi noti di risoluzione dei moduli e del classpath di JavaFX. È inoltre presente una classe `Main` (package `it.unicam.cs.mpgc.rpg131056`) utilizzabile come entry point console per simulare turni di gioco e testare la persistenza JSON in totale assenza dell'interfaccia grafica.
+---
+### Tecnologie Utilizzate
+
+* **Java 25** — linguaggio di programmazione principale
+* **JavaFX 25** — interfaccia grafica (javafx.controls)
+* **Gradle 9.1.0** — build automation e gestione delle dipendenze
+* **Gson 2.10.1** — serializzazione e deserializzazione JSON per la persistenza
+* **JUnit 5** — testing automatico della logica di gioco
