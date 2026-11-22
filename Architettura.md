@@ -2,9 +2,8 @@
 
 L'architettura di **Survival RPG** è progettata seguendo il pattern **Model-View-Controller (MVC)**, con l'obiettivo di separare nettamente la logica di dominio e le regole di gioco dall'interfaccia grafica JavaFX e dal meccanismo di persistenza su file.
 
----
-
-## Applicazione del Pattern MVC
+***
+### Applicazione del Pattern MVC
 
 Il sistema è suddiviso in 5 macro-aree con responsabilità ben definite:
 ```
@@ -43,7 +42,7 @@ Nel package **`persistence`** è isolata la gestione del salvataggio su disco, a
 * la classe concreta **`JsonSaveManager`** che implementa l'interfaccia occupandosi delle operazioni di lettura/scrittura su file (`FileReader`, `FileWriter`, `File`) e configurando l'istanza `Gson` con `ItemAdapter` (approfondito in **[[Persistenza]]**).
 ***
 
-## Il flusso delle azioni: come dialogano gli stati
+### Il flusso delle azioni: come dialogano gli stati
 ```
 UTENTE
      │ click / input
@@ -61,16 +60,16 @@ UTENTE
 2. **Delega al Controller:** la `GameView` invoca il metodo corrispondente sul `GameController`.
 3. **Esecuzione sul Dominio:** il `GameController` esegue `action.execute(player, inventory)` e aggiorna il `GameState` (avanzamento azioni/turni, consumo risorse in base al `Weather`, verifica vittoria/sconfitta).
 4. **Aggiornamento della Vista:** al termine dell'operazione, la `GameView` legge i nuovi valori da `GameState` (`Player` e `Inventory`) e aggiorna barre di stato, elenco oggetti e messaggi a schermo.
-
-## Gestione del Game Loop a Turni
+***
+### Gestione del Game Loop a Turni
 
 Il flusso di Survival RPG è governato da un **ciclo a turni** orchestrato da `GameController` sui dati di `GameState`:
 
 * **Progressione temporale:** ogni azione eseguita incrementa il contatore dei turni (`actionCount`); al raggiungimento della soglia prevista avanza il giorno corrente (`currentDay`) e vengono ricalcolate le condizioni meteorologiche (`Weather`).
 * **Impatto dinamico:** `Weather` modula il consumo passivo di fame, sete ed energia di `Player`.
 * **Condizioni di terminazione:** ad ogni turno il controller verifica automaticamente sia la sconfitta (esaurimento dei parametri vitali) sia la vittoria (costruzione dei remi tramite `BuildOars`).
-
-## I Design Pattern in sintesi
+***
+### I Design Pattern in sintesi
 
 Ogni pattern adottato nel progetto risponde a un'esigenza progettuale precisa. Di seguito la mappa d'insieme con i collegamenti alle pagine di approfondimento:
 
