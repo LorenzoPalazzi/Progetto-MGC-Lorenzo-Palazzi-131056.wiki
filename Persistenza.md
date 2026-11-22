@@ -8,6 +8,13 @@ A differenza di architetture in cui le entità del modello contengono listener g
 
 L'unico problema tecnico da risolvere nella serializzazione diretta riguarda l'inventario (`Inventory`): gli oggetti del giocatore sono memorizzati in una lista polimorfica `List<Item>`. Poiché `Item` è un'interfaccia, **Gson** da solo non può istanziarla in fase di caricamento né sapere se un elemento salvato nel JSON fosse in origine un `Food`, una `Water` o un `Material`.
 ***
+### Disaccoppiamento del salvataggio: Strategy / DIP (`SaveManager`)
+
+Per evitare che il controller e l'interfaccia grafica dipendano direttamente dalla libreria **Gson** o dalla gestione dei file su disco, la persistenza applica il pattern **Strategy** e il **Dependency Inversion Principle (DIP)**:
+
+- **`SaveManager` (interfaccia):** definisce il contratto astratto per salvare, caricare ed eliminare una partita (`save`, `load`, `deleteSaveFile`), rappresentando la strategia di salvataggio intercambiabile.
+- **`JsonSaveManager` (implementazione concreta):** incapsula la configurazione di `Gson` e le operazioni di lettura/scrittura su file JSON. In questo modo il resto dell'applicazione dialoga esclusivamente con l'astrazione `SaveManager` e sarebbe possibile sostituire o affiancare un diverso formato di salvataggio senza modificare il controller o la UI
+***
 ### La soluzione: `ItemAdapter` (`JsonSerializer` e `JsonDeserializer`)
 
 Per risolvere il polimorfismo senza alterare le classi del dominio, è stato implementato **`ItemAdapter`**, che interviene automaticamente ogni volta che Gson incontra un oggetto di tipo `Item`:
