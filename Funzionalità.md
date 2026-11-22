@@ -1,8 +1,8 @@
 # Funzionalità
 
 **Survival RPG** è un gioco di sopravvivenza a turni ambientato in mezzo al mare: l'obiettivo del giocatore è gestire le proprie risorse fisiche e i materiali raccolti per costruire dei **Remi** (`BuildOars`) e fuggire prima che muoia.
-
-## 1 - Parametri Vitali e Regole di Sopravvivenza (`Player`)
+***
+### 1 - Parametri Vitali e Regole di Sopravvivenza (`Player`)
 
 Il personaggio è caratterizzato da quattro indicatori numerici vincolati nell'intervallo `[0, 100]` tramite `Math.clamp`:
 
@@ -13,19 +13,16 @@ Il personaggio è caratterizzato da quattro indicatori numerici vincolati nell'i
 | **Fame (`hunger`)** | `0` | Aumenta ad ogni cambio giorno (`+8` base) e con lo sforzo fisico. Se raggiunge `100` provoca la morte del giocatore (`isDead()`). |
 | **Sete (`thirst`)** | `0` | Aumenta ad ogni cambio giorno (`+10` base) e durante le attività. Se raggiunge `100` provoca la morte del giocatore (`isDead()`). |
 
----
-
-## 2 - Ciclo dei Turni e Sistema Meteorologico (`Weather`)
+***
+### 2 - Ciclo dei Turni e Sistema Meteorologico (`Weather`)
 
 Ad ogni azione eseguita tramite `GameController.performAction()`, il sistema aggiorna lo stato della sessione (`GameState`), fa avanzare i turni (`nextTurn()`) e sorteggia le condizioni meteorologiche giornaliere tramite l'enum `Weather`:
 
 * **`SUNNY` (Soleggiato):** il caldo intenso accelera la disidratazione, applicando un malus aggiuntivo alla sete (`+8`) al cambio turno. Raccogliere acqua in queste condizioni è molto sfavorevole, costa `15` energia e permette di ottenere solo `1` unità
 * **`RAINY` (Piovoso):** favorisce la raccolta dell'acqua piovana; l'azione `CollectWater` permette di ottenere **2 unità** di `Acqua` consumando solo **5 punti energia**.
 * **`STORMY` (Tempesta):** le intemperie aumentano il dispendio calorico, applicando un malus aggiuntivo alla fame (`+7`) al cambio turno.
-
----
-
-## 3 - Risorse, Azioni e Crafting (`actions` e `model`)
+***
+### 3 - Risorse, Azioni e Crafting (`actions` e `model`)
 
 Le risorse sono suddivise in tre categorie (`Food`, `Water`, `Material`) e vengono impiegate dalle azioni del giocatore:
 
@@ -40,10 +37,8 @@ Le risorse sono suddivise in tre categorie (`Food`, `Water`, `Material`) e vengo
 | **`Drink`** | Almeno una `Water` nell'inventario | Consuma un'unità di `Acqua` riducendo la sete di `25` punti |
 | **`Rest`** | Nessun requisito | Recupera `+25` punti energia |
 | **`BuildOars`** | `4` `Legna` | Costruisce i `Remi` e determina la **Vittoria** della partita |
-
----
-
-## 4 - Ciclo di Vita della Sessione (`Modalita`)
+***
+### 4 - Ciclo di Vita della Sessione (`Modalita`)
 
 L'enum `Modalita` rappresenta gli stati logici attraversati dall'applicazione:
 1. **`AVVIO_CON_JSON`:** caricamento di una partita precedentemente salvata in un file JSON tramite `SaveManager`. I parametri vitali, le risorse presenti nell'inventario, il contatore dei giorni e il meteo vengono ripristinati.
