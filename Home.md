@@ -17,7 +17,7 @@ Il progetto è stato progettato ponendo al centro la pulizia del codice, la manu
 * **Home** — Panoramica del progetto, obiettivi architetturali, istruzioni di avvio e stack tecnologico.
 * **[[Architettura]]** — Suddivisione in package, applicazione del pattern MVC e flusso di esecuzione tra Controller, Model e View.
 * **[[Estendibilità|Estendibilita]]** — Punti di estensione del sistema per l'aggiunta di nuove azioni, oggetti, condizioni meteo e formati di salvataggio.
-* **[[Funzionalità|Funzionalita]]** — Descrizione dettagliata delle meccaniche di sopravvivenza, gestione risorse, meteo, modalità di gioco e crafting.
+* **[[Funzionalità|Funzionalità]]** — Descrizione dettagliata delle meccaniche di sopravvivenza, gestione risorse, meteo, modalità di gioco e crafting.
 * **[[Interfacce e Astrazioni]]** — Analisi delle interfacce e delle classi astratte (`Action`, `Item`, `AbstractItem`, `SaveManager`) e uso del polimorfismo.
 * **[[Interfaccia Grafica]]** — Architettura della UI in JavaFX (`AppLauncher`, `GameApp`, `StartMenuView`, `GameView`) e gestione degli eventi utente.
 * **[[Persistenza]]** — Serializzazione e deserializzazione dello stato di gioco (`GameState`) in formato JSON con `JsonSaveManager` e `ItemAdapter`.
