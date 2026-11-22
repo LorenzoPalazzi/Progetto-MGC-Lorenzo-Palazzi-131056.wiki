@@ -1,8 +1,8 @@
 # Principi SOLID
 
 La struttura di **Survival RPG** è stata progettata applicando i 5 principi **SOLID** della programmazione orientata agli oggetti, con l'obiettivo di mantenere il codice modulare, leggibile, semplice da estendere e da mantenere.
-
-## Quadro Riepilogativo
+***
+### Quadro Riepilogativo
 
 | Principio | Significato | Applicazione concreta in *Survival RPG* |
 | :--- | :--- | :--- |
@@ -11,8 +11,8 @@ La struttura di **Survival RPG** è stata progettata applicando i 5 principi **S
 | **L — Liskov Substitution** | Le sottoclassi devono essere sostituibili ai tipi base | `Food`, `Water` e `Material` sono intercambiabili come `Item`; tutte le azioni sono intercambiabili come `Action` |
 | **I — Interface Segregation** | Interfacce piccole e mirate, non generiche | Contratti essenziali: `Action` (2 metodi), `Item` (3 metodi), `SaveManager` (3 metodi) |
 | **D — Dependency Inversion** | Dipendere da astrazioni, non da classi concrete | `GameController` e `Inventory` lavorano su `Action`, `Item` e `SaveManager` anziché sulle implementazioni concrete |
-
-## Clean Code — pratiche adottate
+***
+### Clean Code — pratiche adottate
 
 Durante lo sviluppo di **Survival RPG** sono state applicate diverse pratiche di *Clean Code* per mantenere il codice leggibile, sicuro e facilmente manutenibile:
 ***
