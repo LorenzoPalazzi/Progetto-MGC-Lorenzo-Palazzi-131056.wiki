@@ -31,7 +31,20 @@ public interface Action {
 ### 2 - `Item` e `AbstractItem`
 
 La gerarchia degli oggetti combina un'interfaccia snella con una classe astratta intermedia per condividere la logica comune:
-
+```java
+public interface Item {
+    String getName();
+    double getWeight();
+    ItemType getType();
+}
+```
+```java
+public abstract class AbstractItem implements Item {
+    private final String name;
+    private final double weight;
+    // Costruttore con validazione fail-fast e getter comuni
+}
+```
 * **Interfaccia `Item`:** dichiara esclusivamente i tre metodi comuni a ogni oggetto (`getName()`, `getWeight()`, `getType()`), evitando di imporre metodi legati alla nutrizione o all'idratazione agli oggetti non commestibili.
 * **Classe astratta `AbstractItem`:** implementa `Item` centralizzando i campi `private final` condivisi (`name` e `weight`), i relativi getter e i controlli di validazione *fail-fast* nel costruttore (rifiutando nomi nulli/vuoti e pesi negativi), secondo il principio **DRY**.
 * **Classi concrete (`Food`, `Water`, `Material`):** estendono `AbstractItem` specializzando unicamente il proprio `ItemType` e le proprietà specifiche (`hungerRestore` per `Food`, `thirstRestore` per `Water`).
@@ -41,6 +54,13 @@ La gerarchia degli oggetti combina un'interfaccia snella con una classe astratta
 ### 3 - `SaveManager` (Dependency Inversion)
 
 L'interfaccia `SaveManager` isola la logica di persistenza dietro un contratto minimale:
+```java
+public interface SaveManager {
+    void save(GameState state, String filePath);
+    GameState load(String filePath);
+    boolean deleteSaveFile(String filePath);
+}
+```
 
 * `void save(GameState state, String filePath)`
 * `GameState load(String filePath)`
